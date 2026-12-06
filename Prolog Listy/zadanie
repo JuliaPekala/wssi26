@@ -1,0 +1,36 @@
+% zad1
+klasyfikuj(Liczba, ujemna):- Liczba <0,!.
+klasyfikuj(Liczba, zero):- Liczba =:= 0,!.
+klasyfikuj(Liczba, dodatnia):- Liczba >0,!.
+% zad2
+usun_pierwsze(_,[],[]).
+usun_pierwsze(X, [X|T], T):- !.
+usun_pierwsze(X, [H|T], Wynik):- usun_pierwsze(X, T, Wynik1),
+    Wynik = [H|Wynik1].
+% zad3
+usun_pierwsze_bez_cut(X, [X|Tail], Tail).
+usun_pierwsze_bez_cut(X, [H|Tail], [H|Wynik]) :- H \= X,
+    usun_pierwsze_bez_cut(X, Tail, Wynik).
+
+%------------------------------%
+oblicz(zmienna(_),X):- read(X).
+oblicz(stala(X), X).
+oblicz(plus(A,B), Wynik):-
+    oblicz(A, WynikA),
+    oblicz(B, WynikB),
+    Wynik is WynikA + WynikB.
+
+oblicz(razy(A,B), Wynik):-
+    oblicz(A, WynikA),
+    oblicz(B, WynikB),
+    Wynik is WynikA * WynikB.
+
+oblicz(dziel(A,B), Wynik):-
+    oblicz(A, WynikA),
+    oblicz(B, WynikB),
+    Wynik is WynikA / WynikB.
+
+oblicz(minus(A,B), Wynik):-
+    oblicz(A, WynikA),
+    oblicz(B, WynikB),
+    Wynik is WynikA - WynikB.
